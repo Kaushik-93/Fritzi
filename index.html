@@ -17,9 +17,11 @@
     />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Fritzi" />
+    <link rel="canonical" href="https://fritzi.vercel.app/" />
 
     <!-- Open Graph / Social Sharing (for sharing with friends & search previews) -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fritzi.vercel.app/" />
     <meta property="og:site_name" content="Fritzi" />
     <meta
       property="og:title"
@@ -53,6 +55,7 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Fritzi",
+        "url": "https://fritzi.vercel.app/",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web, iOS, Android",
         "offers": {
@@ -66,6 +69,17 @@
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-primary/25">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:720px;margin:2rem auto;padding:1rem;font-family:Inter,sans-serif">
+        <h1>Fritzi — Learn to Speak German from A1 to B1</h1>
+        <p>
+          Free, privacy-first German learning studio covering complete Goethe A1, A2, and B1
+          grammar (39 bite-sized micro-lessons), 16 real-life daily speaking scenarios with
+          on-device speech recognition, and SM-2 spaced repetition across 1,462 Goethe vocabulary
+          words. 100% browser-local—no login or server data storage.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
