@@ -6,12 +6,14 @@ import {
   CheckCircle2,
   Eye,
   GraduationCap,
+  MessageSquare,
   Plus,
   RotateCcw,
   Search,
   Sparkles,
 } from 'lucide-react'
 import { ALL_GRAMMAR_SRS_CARDS } from '@/curriculum/curriculum'
+import { ALL_SCENARIO_VOCAB_CARDS } from '@/curriculum/dialogues'
 import { VOCAB_BANK, type Cefr } from '@/lessons/vocab'
 import { useAppStore } from '@/state/store'
 import { GermanAudioButtons, SpeakRecorder } from '@/components/SpeechControls'
@@ -31,7 +33,7 @@ import { speakGerman, stopSpeaking } from '@/lib/speech'
 
 interface UnifiedSrsCard {
   id: string
-  kind: 'grammar' | 'vocab'
+  kind: 'grammar' | 'vocab' | 'scenario'
   level: Cefr
   title: string
   german: string
@@ -71,6 +73,15 @@ export function VocabScreen() {
       english: g.english,
       extraNote: g.ruleNote,
     }))
+    const scenarioCards: UnifiedSrsCard[] = ALL_SCENARIO_VOCAB_CARDS.map((s) => ({
+      id: s.id,
+      kind: 'scenario',
+      level: s.level,
+      title: s.missionTitle,
+      german: s.german,
+      english: s.english,
+      extraNote: s.example,
+    }))
     const vocabCards: UnifiedSrsCard[] = VOCAB_BANK.map((v) => ({
       id: v.id,
       kind: 'vocab',
@@ -80,7 +91,7 @@ export function VocabScreen() {
       english: v.english,
       extraNote: v.example,
     }))
-    return [...grammarCards, ...vocabCards]
+    return [...grammarCards, ...scenarioCards, ...vocabCards]
   }, [])
 
   // Strictly filter to cards the learner has ALREADY studied (present in reviewMap)
@@ -172,7 +183,7 @@ export function VocabScreen() {
       } else if (e.key === 'r' || e.key === 'R') {
         e.preventDefault()
         const audioText =
-          activeCard.kind === 'vocab' && activeCard.extraNote
+          activeCard.kind !== 'grammar' && activeCard.extraNote
             ? activeCard.extraNote
             : activeCard.german
         speakGerman(audioText, { slow: slowDefault })
@@ -279,7 +290,12 @@ export function VocabScreen() {
                   <div className="flex items-center gap-1.5">
                     <Badge variant={activeCard.kind === 'grammar' ? 'default' : 'outline'}>
                       {activeCard.kind === 'grammar' && <GraduationCap className="size-3" />}
-                      {activeCard.kind === 'grammar' ? 'Grammar SRS' : `Goethe ${activeCard.level}`}
+                      {activeCard.kind === 'scenario' && <MessageSquare className="size-3" />}
+                      {activeCard.kind === 'grammar'
+                        ? 'Grammar SRS'
+                        : activeCard.kind === 'scenario'
+                          ? 'Scenario Vocab'
+                          : `Goethe ${activeCard.level}`}
                     </Badge>
                     <Badge variant="secondary">{activeCard.level}</Badge>
                   </div>
@@ -290,7 +306,7 @@ export function VocabScreen() {
                 <CardTitle className="font-editorial pt-3 text-3xl font-normal">
                   {activeCard.german}
                 </CardTitle>
-                {activeCard.kind === 'vocab' && activeCard.extraNote && (
+                {activeCard.kind !== 'grammar' && activeCard.extraNote && (
                   <CardDescription className="text-sm text-foreground/80">
                     &ldquo;{activeCard.extraNote}&rdquo;
                   </CardDescription>
@@ -300,13 +316,18 @@ export function VocabScreen() {
                     From lesson: {activeCard.title}
                   </CardDescription>
                 )}
+                {activeCard.kind === 'scenario' && (
+                  <CardDescription className="text-xs text-muted-foreground">
+                    From scenario: {activeCard.title}
+                  </CardDescription>
+                )}
               </CardHeader>
 
               <CardContent className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <GermanAudioButtons
                     text={
-                      activeCard.kind === 'vocab' && activeCard.extraNote
+                      activeCard.kind !== 'grammar' && activeCard.extraNote
                         ? activeCard.extraNote
                         : activeCard.german
                     }
@@ -325,7 +346,7 @@ export function VocabScreen() {
                 {showMicOnCard && (
                   <SpeakRecorder
                     targetGerman={
-                      activeCard.kind === 'vocab' && activeCard.extraNote
+                      activeCard.kind !== 'grammar' && activeCard.extraNote
                         ? activeCard.extraNote
                         : activeCard.german
                     }

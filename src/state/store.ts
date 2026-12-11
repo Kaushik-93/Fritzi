@@ -13,6 +13,7 @@ import {
   type LearnerProfile,
 } from '@/db/db'
 import { getGrammarCardsForLesson } from '@/curriculum/curriculum'
+import { getScenarioVocabForMission } from '@/curriculum/dialogues'
 import { initialReviewState, QUALITY_CORRECT, QUALITY_INCORRECT, schedule } from '@/srs/sm2'
 
 export type AppTab = 'roadmap' | 'speak' | 'vocab' | 'profile'
@@ -136,7 +137,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   completeMission: async (missionId, earnedXp) => {
-    const current = get().profile
+    const { profile: current, reviewMap } = get()
     const completed = current.completedMissionIds.includes(missionId)
       ? current.completedMissionIds
       : [...current.completedMissionIds, missionId]
@@ -147,8 +148,23 @@ export const useAppStore = create<AppState>((set, get) => ({
       completedMissionIds: completed,
       todayMissionsCount: base.todayMissionsCount + 1,
     }
-    set({ profile: next })
-    await saveProfile(next)
+
+    // Automatically enroll this scenario's essential vocabulary cards into SM-2 (due tomorrow).
+    const scenarioCards = getScenarioVocabForMission(missionId)
+    const updatedReviewMap = { ...reviewMap }
+    const oneDayMs = 24 * 60 * 60 * 1000
+    const persistTasks: Array<Promise<void>> = [saveProfile(next)]
+
+    for (const sCard of scenarioCards) {
+      if (!updatedReviewMap[sCard.id]) {
+        const initState = { ...initialReviewState(), dueDate: Date.now() + oneDayMs }
+        updatedReviewMap[sCard.id] = { cardId: sCard.id, ...initState }
+        persistTasks.push(saveReviewState(sCard.id, initState))
+      }
+    }
+
+    set({ profile: next, reviewMap: updatedReviewMap })
+    await Promise.all(persistTasks)
     safeTrack('mission_completed', { missionId })
   },
 

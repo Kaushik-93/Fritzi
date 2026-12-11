@@ -116,6 +116,32 @@ export interface CurriculumModule {
   lessons: MicroLesson[]
 }
 
+/** Thematic real-life categories for role-play speaking scenarios. */
+export type ScenarioCategory =
+  | 'Food & Dining'
+  | 'Daily Life'
+  | 'Travel & Transit'
+  | 'Health & Bureaucracy'
+  | 'Work & Social'
+
+/** High-frequency vocabulary item taught inside a specific speaking scenario. */
+export interface ScenarioVocabItem {
+  /** Stable SM-2 card ID formatted as `scen-<missionId>-<1..5>`. */
+  id: string
+  german: string
+  english: string
+  phonetic: string
+  example: string
+}
+
+/** Flattened scenario vocabulary card with parent mission metadata for SM-2 review. */
+export interface ScenarioVocabCard extends ScenarioVocabItem {
+  level: CefrLevel
+  missionId: string
+  missionTitle: string
+  category: ScenarioCategory
+}
+
 export interface RolePlayTurn {
   speaker: 'partner' | 'you'
   german: string
@@ -128,9 +154,12 @@ export interface RolePlayMission {
   id: string
   title: string
   setting: string
+  category: ScenarioCategory
   level: CefrLevel
   xpReward: number
   partnerName: string
   partnerRole: string
   turns: RolePlayTurn[]
+  /** Essential scenario vocabulary enrolled into SM-2 on completion or manual add. */
+  vocab: ScenarioVocabItem[]
 }

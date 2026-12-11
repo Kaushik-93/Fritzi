@@ -114,13 +114,20 @@ test.describe('Fritzi E2E — Desktop & Mobile', () => {
     await expect(page.getByText(/German Job Interview \(B1\)/i)).toBeVisible()
     await expectNoHorizontalOverflow(page)
 
-    // Launch Berlin Café Role-Play and confirm 2D Duolingo-style 'barista' character renders cleanly
+    // Verify category filter pills filter the 16 daily scenarios cleanly
+    await page.getByRole('button', { name: /Health & Bureaucracy/i }).click()
+    await expect(page.getByText(/Bürgeramt/i).first()).toBeVisible()
+    await expectNoHorizontalOverflow(page)
+    await page.getByRole('button', { name: /^All \(16\)$/i }).click()
+
+    // Launch Berlin Café Role-Play and confirm 2D Duolingo-style 'barista' + Scenario Vocabulary Warm-Up
     await page.getByRole('button', { name: /Start Role-Play/i }).first().click()
     const rolePlayAvatar = page.getByTestId('tutor-avatar')
     await expect(rolePlayAvatar).toBeVisible()
     await expect(rolePlayAvatar).toHaveAttribute('data-costume', 'barista')
     await expect(rolePlayAvatar).toHaveAttribute('data-renderer', 'duolingo-2d')
     await expect(rolePlayAvatar.locator('svg').first()).toBeVisible()
+    await expect(page.getByText(/Scenario Vocabulary \(5 key words\)/i)).toBeVisible()
     await expectNoHorizontalOverflow(page)
     await page.getByRole('button', { name: /^Missions$/i }).click()
 

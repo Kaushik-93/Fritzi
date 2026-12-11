@@ -2,15 +2,19 @@ import { useMemo, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   MessageCircle,
   Mic,
+  Plus,
   RefreshCw,
   Sparkles,
   Trophy,
 } from 'lucide-react'
-import { ROLE_PLAY_MISSIONS } from '@/curriculum/dialogues'
-import type { RolePlayMission } from '@/curriculum/types'
+import { ROLE_PLAY_MISSIONS, SCENARIO_CATEGORIES } from '@/curriculum/dialogues'
+import type { RolePlayMission, ScenarioCategory } from '@/curriculum/types'
 import { VOCAB_BANK } from '@/lessons/vocab'
 import { useAppStore } from '@/state/store'
 import { GermanAudioButtons, SpeakRecorder } from '@/components/SpeechControls'
@@ -31,21 +35,31 @@ import { stopSpeaking, type SpeechEvaluation } from '@/lib/speech'
 import { cn } from '@/lib/utils'
 
 /**
- * Maps each Role-Play mission ID to Fritzi's matching scenario costume.
+ * Maps all 16 Role-Play mission IDs to Fritzi's 6 expressive 2D Duolingo-style cast costumes.
  */
 function getMissionCostume(missionId: string): TutorCostume {
   switch (missionId) {
     case 'rp-cafe':
+    case 'rp-bakery':
+    case 'rp-restaurant':
       return 'barista'
     case 'rp-doctor':
+    case 'rp-pharmacy':
       return 'doctor'
     case 'rp-interview':
+    case 'rp-buergeramt':
+    case 'rp-apartment':
       return 'interview'
     case 'rp-directions':
+    case 'rp-hotel':
+    case 'rp-train-ticket':
       return 'traveler'
     case 'rp-b1-opinion':
     case 'rp-weekend':
       return 'scholar'
+    case 'rp-supermarket':
+    case 'rp-clothing':
+    case 'rp-neighbor':
     default:
       return 'default'
   }
@@ -53,6 +67,7 @@ function getMissionCostume(missionId: string): TutorCostume {
 
 /**
  * Interactive turn-by-turn German Role-Play Mission runner (100% zero-LLM).
+ * Includes a collapsible Scenario Vocabulary Warm-Up linked directly to SM-2 spaced repetition.
  */
 function RolePlayRunner({
   mission,
@@ -62,13 +77,18 @@ function RolePlayRunner({
   onExit: () => void
 }) {
   const slowDefault = useAppStore((s) => s.profile.slowAudioDefault)
+  const reviewMap = useAppStore((s) => s.reviewMap)
   const completeMission = useAppStore((s) => s.completeMission)
   const recordSpokenDrill = useAppStore((s) => s.recordSpokenDrill)
+  const enrollCardForReview = useAppStore((s) => s.enrollCardForReview)
 
   const [turnIdx, setTurnIdx] = useState(0)
   const [turnSpoken, setTurnSpoken] = useState(false)
   const [turnEval, setTurnEval] = useState<SpeechEvaluation | null>(null)
   const [done, setDone] = useState(false)
+  const [vocabOpen, setVocabOpen] = useState(false)
+
+  const enrolledVocabCount = mission.vocab.filter((v) => Boolean(reviewMap[v.id])).length
 
   const currentTurn = mission.turns[turnIdx]
   const visibleTurns = mission.turns.slice(0, turnIdx + 1)
@@ -132,7 +152,9 @@ function RolePlayRunner({
           </Badge>
           <CardTitle className="pt-2 text-2xl">{mission.title}</CardTitle>
           <CardDescription>
-            You handled every turn with {mission.partnerName} (+{mission.xpReward} XP).
+            You handled every turn with {mission.partnerName} (+{mission.xpReward} XP). All{' '}
+            {mission.vocab.length} scenario vocabulary cards have been added to your SM-2 Review
+            Deck.
           </CardDescription>
         </CardHeader>
         <CardFooter className="justify-center gap-3">
@@ -192,6 +214,83 @@ function RolePlayRunner({
         </div>
 
         <div className="min-w-0 space-y-4">
+          {/* Collapsible Scenario Vocabulary Warm-Up linked to SM-2 Review */}
+          {mission.vocab.length > 0 && (
+            <Card>
+              <CardHeader className="p-3.5">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="h-auto w-full justify-between px-1 py-0.5 text-left"
+                  onClick={() => setVocabOpen((open) => !open)}
+                  aria-expanded={vocabOpen}
+                >
+                  <span className="flex flex-wrap items-center gap-2">
+                    <BookOpen className="size-4 text-primary" />
+                    <span className="text-sm font-semibold">
+                      Scenario Vocabulary ({mission.vocab.length} key words)
+                    </span>
+                    <Badge variant={enrolledVocabCount === mission.vocab.length ? 'success' : 'secondary'}>
+                      {enrolledVocabCount}/{mission.vocab.length} in Review
+                    </Badge>
+                  </span>
+                  {vocabOpen ? (
+                    <ChevronUp className="size-4 shrink-0 text-muted-foreground" />
+                  ) : (
+                    <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+                  )}
+                </Button>
+              </CardHeader>
+
+              {vocabOpen && (
+                <CardContent className="space-y-2.5 border-t border-border p-3.5 pt-3">
+                  {mission.vocab.map((item) => {
+                    const isEnrolled = Boolean(reviewMap[item.id])
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex flex-col gap-2 rounded-xl border border-border bg-background/60 p-3 sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex flex-wrap items-baseline gap-x-2">
+                            <span className="text-sm font-semibold text-foreground">
+                              {item.german}
+                            </span>
+                            <span className="text-xs text-muted-foreground">{item.english}</span>
+                          </div>
+                          <p className="text-[11px] font-medium text-primary/90">{item.phonetic}</p>
+                          <p className="text-xs text-muted-foreground italic">{item.example}</p>
+                        </div>
+                        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                          <GermanAudioButtons text={item.german} compact />
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant={isEnrolled ? 'secondary' : 'outline'}
+                            disabled={isEnrolled}
+                            onClick={() => void enrollCardForReview(item.id)}
+                          >
+                            {isEnrolled ? (
+                              <>
+                                <CheckCircle2 className="size-3.5 text-success" />
+                                In Review
+                              </>
+                            ) : (
+                              <>
+                                <Plus className="size-3.5" />
+                                Add to Review
+                              </>
+                            )}
+                          </Button>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </CardContent>
+              )}
+            </Card>
+          )}
+
           {/* Conversation transcript so far */}
           <div className="space-y-3">
         {visibleTurns.map((turn, idx) => {
@@ -285,6 +384,15 @@ export function SpeakScreen() {
   )
   const [shadowIdx, setShadowIdx] = useState(() => Math.floor(Math.random() * Math.max(1, shadowPool.length)))
   const [shadowEval, setShadowEval] = useState<SpeechEvaluation | null>(null)
+  const [selectedCategory, setSelectedCategory] = useState<'All' | ScenarioCategory>('All')
+
+  const filteredMissions = useMemo(
+    () =>
+      selectedCategory === 'All'
+        ? ROLE_PLAY_MISSIONS
+        : ROLE_PLAY_MISSIONS.filter((m) => m.category === selectedCategory),
+    [selectedCategory],
+  )
 
   const activeMission = ROLE_PLAY_MISSIONS.find((m) => m.id === activeMissionId)
   if (activeMission) {
@@ -341,15 +449,43 @@ export function SpeakScreen() {
             label="Fritzi · Speaking Coach"
             message="Hallo! Pick a real-life German dialogue below — I’ll voice each partner line aloud with you."
           />
+
+          {/* Minimalist Category Filter Pills (wraps cleanly on mobile with zero overflow) */}
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter scenarios by category">
+            <Button
+              type="button"
+              size="sm"
+              variant={selectedCategory === 'All' ? 'default' : 'outline'}
+              onClick={() => setSelectedCategory('All')}
+            >
+              All ({ROLE_PLAY_MISSIONS.length})
+            </Button>
+            {SCENARIO_CATEGORIES.map((category) => {
+              const count = ROLE_PLAY_MISSIONS.filter((m) => m.category === category).length
+              return (
+                <Button
+                  key={category}
+                  type="button"
+                  size="sm"
+                  variant={selectedCategory === category ? 'default' : 'outline'}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category} ({count})
+                </Button>
+              )
+            })}
+          </div>
+
           <div className="grid gap-4 sm:grid-cols-2">
-          {ROLE_PLAY_MISSIONS.map((mission) => {
+          {filteredMissions.map((mission) => {
             const isDone = completedSet.has(mission.id)
             return (
               <Card key={mission.id} className={cn(isDone && 'border-success/40')}>
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <Badge variant="outline">CEFR {mission.level}</Badge>
+                      <Badge variant="secondary">{mission.category}</Badge>
                     </div>
                     {isDone ? (
                       <Badge variant="success">
@@ -363,9 +499,9 @@ export function SpeakScreen() {
                   <CardTitle className="pt-1">{mission.title}</CardTitle>
                   <CardDescription>{mission.setting}</CardDescription>
                 </CardHeader>
-                <CardFooter className="justify-between">
+                <CardFooter className="justify-between gap-2">
                   <span className="text-xs text-muted-foreground">
-                    {mission.turns.length} turns · with {mission.partnerName}
+                    {mission.turns.length} turns · {mission.vocab.length} words · {mission.partnerName}
                   </span>
                   <Button
                     size="sm"
