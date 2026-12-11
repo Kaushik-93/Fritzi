@@ -1,0 +1,242 @@
+import type { RolePlayMission } from './types'
+
+/**
+ * Scripted, zero-LLM real-world German speaking missions spanning A1 -> A2 -> B1.
+ * The app speaks the partner's line aloud and evaluates your spoken German via local Whisper Tiny.
+ */
+export const ROLE_PLAY_MISSIONS: RolePlayMission[] = [
+  {
+    id: 'rp-cafe',
+    title: 'Ordering at a Berlin Café',
+    setting: 'Neighborhood bakery & coffee shop',
+    level: 'A1',
+    xpReward: 35,
+    partnerName: 'Lukas',
+    partnerRole: 'Barista',
+    turns: [
+      {
+        speaker: 'partner',
+        german: 'Guten Morgen! Was möchten Sie bestellen?',
+        english: 'Good morning! What would you like to order?',
+        phonetic: 'GOO-ten MOR-gen! Vas MÖKH-ten zee beh-SHTEL-len?',
+      },
+      {
+        speaker: 'you',
+        german: 'Guten Morgen! Ich hätte gern einen Kaffee, bitte.',
+        english: 'Good morning! I would like a coffee, please.',
+        phonetic: 'GOO-ten MOR-gen! Ikh HET-teh gern EYE-nen KAF-feh, BIT-teh.',
+        hint: 'Masculine Accusative: der Kaffee → einen Kaffee.',
+      },
+      {
+        speaker: 'partner',
+        german: 'Sehr gern. Mit Milch und Zucker?',
+        english: 'Gladly. With milk and sugar?',
+        phonetic: 'Zair gern. Mit milkh oont TSOOK-er?',
+      },
+      {
+        speaker: 'you',
+        german: 'Ja, mit Milch, aber ohne Zucker, bitte.',
+        english: 'Yes, with milk, but without sugar, please.',
+        phonetic: 'Yah, mit milkh, AH-ber OH-neh TSOOK-er, BIT-teh.',
+      },
+      {
+        speaker: 'partner',
+        german: 'Das macht drei Euro fünfzig.',
+        english: 'That comes to three euros fifty.',
+        phonetic: 'Das makht dry OY-roh FÜNF-tsikh.',
+      },
+      {
+        speaker: 'you',
+        german: 'Kann ich mit Karte zahlen? Danke schön!',
+        english: 'Can I pay by card? Thank you very much!',
+        phonetic: 'Kan ikh mit KAR-teh TSAH-len? DAN-keh shöhn!',
+      },
+    ],
+  },
+  {
+    id: 'rp-directions',
+    title: 'Finding the Train Station',
+    setting: 'Downtown pedestrian street',
+    level: 'A1',
+    xpReward: 35,
+    partnerName: 'Frau Weber',
+    partnerRole: 'Local Passerby',
+    turns: [
+      {
+        speaker: 'you',
+        german: 'Entschuldigung, wo ist der Hauptbahnhof?',
+        english: 'Excuse me, where is the main train station?',
+        phonetic: 'Ent-SHOOL-dee-goong, voh ist dair HOWPT-bahn-hohf?',
+      },
+      {
+        speaker: 'partner',
+        german: 'Gehen Sie hier geradeaus und dann links.',
+        english: 'Go straight ahead here and then left.',
+        phonetic: 'GAY-en zee heer geh-RAH-deh-ows oont dan links.',
+      },
+      {
+        speaker: 'you',
+        german: 'Ist es weit zu Fuß?',
+        english: 'Is it far on foot?',
+        phonetic: 'Ist es vite tsoo foos?',
+      },
+      {
+        speaker: 'partner',
+        german: 'Nein, nur fünf Minuten!',
+        english: 'No, only five minutes!',
+        phonetic: 'Nine, noor fünf mee-NOO-ten!',
+      },
+      {
+        speaker: 'you',
+        german: 'Vielen Dank! Schönen Tag noch.',
+        english: 'Many thanks! Have a nice day.',
+        phonetic: 'FEE-len dank! SHÖH-nen tahk nokh.',
+      },
+    ],
+  },
+  {
+    id: 'rp-weekend',
+    title: 'Talking About Your Weekend',
+    setting: 'Monday morning coffee chat (Perfekt & weil)',
+    level: 'A2',
+    xpReward: 45,
+    partnerName: 'Lena',
+    partnerRole: 'Colleague',
+    turns: [
+      {
+        speaker: 'partner',
+        german: 'Hallo! Wie war dein Wochenende?',
+        english: 'Hello! How was your weekend?',
+        phonetic: 'HAH-loh! Vee vahr dine VOKH-en-en-deh?',
+      },
+      {
+        speaker: 'you',
+        german: 'Es war super! Ich habe Freunde getroffen.',
+        english: 'It was great! I met friends.',
+        phonetic: 'Es vahr ZOO-per! Ikh HAH-beh FROY-ndeh geh-TROF-fen.',
+        hint: 'Spoken past (Perfekt): "habe" in #2, "getroffen" at the end.',
+      },
+      {
+        speaker: 'partner',
+        german: 'Schön! Und hast du am Sonntag etwas gemacht?',
+        english: 'Nice! And did you do something on Sunday?',
+        phonetic: 'Shöhn! Oont hast doo am ZON-tahk ET-vas geh-MAKHT?',
+      },
+      {
+        speaker: 'you',
+        german: 'Ich bin im Park spazieren gegangen, weil das Wetter gut war.',
+        english: 'I went for a walk in the park because the weather was good.',
+        phonetic: 'Ikh bin im park shpah-TSEE-ren geh-GANG-en, vile das VET-ter goot vahr.',
+        hint: 'After "weil", "war" moves to the very end!',
+      },
+    ],
+  },
+  {
+    id: 'rp-doctor',
+    title: 'At the Doctor’s Office',
+    setting: 'Explaining symptoms & schedules (A2)',
+    level: 'A2',
+    xpReward: 45,
+    partnerName: 'Dr. Müller',
+    partnerRole: 'Doctor',
+    turns: [
+      {
+        speaker: 'partner',
+        german: 'Guten Tag! Was fehlt Ihnen denn?',
+        english: 'Good day! What seems to be the trouble?',
+        phonetic: 'GOO-ten tahk! Vas faylt EE-nen den?',
+      },
+      {
+        speaker: 'you',
+        german: 'Seit zwei Tagen habe ich starke Kopfschmerzen und Fieber.',
+        english: 'For two days I have had strong headaches and a fever.',
+        phonetic: 'Zite tsvy TAH-gen HAH-beh ikh SHTAR-keh KOPF-shmair-tsen oont FEE-ber.',
+        hint: '"seit" triggers Dative plural: zwei Tagen.',
+      },
+      {
+        speaker: 'partner',
+        german: 'Verstehe. Sie sollten sich ausruhen und viel Wasser trinken.',
+        english: 'I see. You should rest and drink plenty of water.',
+        phonetic: 'Fair-SHTAY-eh. Zee ZOL-ten zikh OWS-roo-en oont feel VAH-ser TRIN-ken.',
+      },
+      {
+        speaker: 'you',
+        german: 'Brauche ich ein Rezept oder eine Krankschreibung für die Arbeit?',
+        english: 'Do I need a prescription or a sick note for work?',
+        phonetic: 'BROW-kheh ikh ine reh-TSEPT OH-der EYE-neh KRANK-shry-boong für dee AR-bite?',
+      },
+    ],
+  },
+  {
+    id: 'rp-interview',
+    title: 'German Job Interview (B1)',
+    setting: 'Discussing motivation, experience & goals (um…zu, obwohl)',
+    level: 'B1',
+    xpReward: 60,
+    partnerName: 'Frau Schneider',
+    partnerRole: 'Hiring Manager',
+    turns: [
+      {
+        speaker: 'partner',
+        german: 'Willkommen! Warum interessieren Sie sich für diese Stelle?',
+        english: 'Welcome! Why are you interested in this position?',
+        phonetic: 'Vil-KOM-men! Vah-ROOM in-teh-reh-SEE-ren zee zikh für DEE-zeh SHTEL-leh?',
+      },
+      {
+        speaker: 'you',
+        german: 'Ich bewerbe mich, weil ich in einem internationalen Team arbeiten möchte.',
+        english: 'I am applying because I would like to work in an international team.',
+        phonetic: 'Ikh beh-VAIR-beh mikh, vile ikh in EYE-nem in-ter-nah-tsee-oh-NAH-len teem AR-by-ten MÖKH-teh.',
+      },
+      {
+        speaker: 'partner',
+        german: 'Wie schätzen Sie Ihre Deutschkenntnisse im Berufsalltag ein?',
+        english: 'How do you assess your German skills in everyday work?',
+        phonetic: 'Vee SHET-sen zee EE-reh DOYTSH-kent-nis-seh im beh-ROOFS-al-tahk ine?',
+      },
+      {
+        speaker: 'you',
+        german: 'Obwohl ich noch lerne, kann ich mich klar ausdrücken, um Projekte zu besprechen.',
+        english: 'Although I am still learning, I can express myself clearly in order to discuss projects.',
+        phonetic: 'Op-VOHL ikh nokh LER-neh, kan ikh mikh klahr OWS-drük-en, oom proh-YEK-teh tsoo beh-SHPREH-khen.',
+        hint: 'Notice both B1 structures: "Obwohl…lerne" + "um…zu besprechen"!',
+      },
+    ],
+  },
+  {
+    id: 'rp-b1-opinion',
+    title: 'B1 Speaking Exam: Remote Work Debate',
+    setting: 'Stating opinions, pros/cons & hypotheticals (Konjunktiv II)',
+    level: 'B1',
+    xpReward: 60,
+    partnerName: 'Jonas',
+    partnerRole: 'Exam Partner',
+    turns: [
+      {
+        speaker: 'partner',
+        german: 'Was denkst du über Homeoffice? Arbeitest du lieber zu Hause oder im Büro?',
+        english: 'What do you think about working from home? Do you prefer working at home or in the office?',
+        phonetic: 'Vas denkst doo Ü-ber HOHM-of-fis? AR-by-test doo LEE-ber tsoo HOW-zeh OH-der im bü-ROH?',
+      },
+      {
+        speaker: 'you',
+        german: 'Meiner Meinung nach spart Homeoffice viel Zeit, weil man nicht pendeln muss.',
+        english: 'In my opinion, remote work saves a lot of time because you do not have to commute.',
+        phonetic: 'MY-ner MY-noong nakh shpart HOHM-of-fis feel tsite, vile man nikht PEN-deln moos.',
+      },
+      {
+        speaker: 'partner',
+        german: 'Stimmt, aber fehlt dir nicht der persönliche Kontakt mit den Kollegen?',
+        english: 'True, but don’t you miss personal contact with colleagues?',
+        phonetic: 'Shtimt, AH-ber faylt deer nikht dair pair-ZÖHN-likh-eh kon-TAKT mit dayn kol-LAY-gen?',
+      },
+      {
+        speaker: 'you',
+        german: 'Wenn ich wählen könnte, würde ich sowohl im Büro als auch von zu Hause arbeiten.',
+        english: 'If I could choose, I would work both in the office and from home.',
+        phonetic: 'Ven ikh VEH-len KÖN-teh, VÜR-deh ikh zoh-VOHL im bü-ROH als owkh fon tsoo HOW-zeh AR-by-ten.',
+        hint: 'Top B1 grammar: Konjunktiv II (könnte/würde) + double conjunction (sowohl…als auch)!',
+      },
+    ],
+  },
+]

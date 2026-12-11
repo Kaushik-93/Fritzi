@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <clipPath id="fritzi-icon-clip">
+      <rect x="0" y="0" width="160" height="160" rx="34" />
+    </clipPath>
+  </defs>
+
+  <!-- Soft Cream-Yellow Rounded-Square Backdrop (matches default Fritzi avatar) -->
+  <rect x="0" y="0" width="160" height="160" rx="34" fill="#FFF2B8" />
+
+  <g clip-path="url(#fritzi-icon-clip)">
+    <!-- Back Terracotta-Auburn Hair -->
+    <path
+      d="M34 74 C34 36, 51 25, 80 25 C109 25, 126 36, 126 74 C126 95, 120 107, 113 111 L47 111 C40 107, 34 95, 34 74 Z"
+      fill="#B94E27"
+    />
+
+    <!-- Sage Sweater Shoulders & Crew Neckline -->
+    <path
+      d="M28 164 C31 129, 48 121, 80 121 C112 121, 129 129, 132 164 Z"
+      fill="#2E6F52"
+    />
+    <rect x="69" y="106" width="22" height="22" rx="9" fill="#E0A880" />
+    <path
+      d="M63 123 Q80 135 97 123"
+      stroke="#235740"
+      stroke-width="5.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Ears & Signature Rounded-Rectangle Head -->
+    <circle cx="44" cy="79" r="9.5" fill="#F3C19D" />
+    <circle cx="116" cy="79" r="9.5" fill="#F3C19D" />
+    <rect x="45" y="40" width="70" height="75" rx="23" fill="#F3C19D" />
+
+    <!-- Rosy Flat Oval Cheeks -->
+    <ellipse cx="56" cy="90" rx="8" ry="4.5" fill="#EA8D74" fill-opacity="0.6" />
+    <ellipse cx="104" cy="90" rx="8" ry="4.5" fill="#EA8D74" fill-opacity="0.6" />
+
+    <!-- Terracotta-Auburn Swept Bangs & Accent Curl -->
+    <path
+      d="M43 61 C43 35, 60 25, 84 25 C109 25, 119 38, 117 61 C109 50, 96 46, 82 49 C68 52, 55 49, 43 61 Z"
+      fill="#B94E27"
+    />
+    <path
+      d="M72 28 Q84 20 95 29"
+      stroke="#D4663B"
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Iconic Oversized White Oval Eyes with Glossy Pupils & Catchlights -->
+    <ellipse cx="66.5" cy="73" rx="13" ry="15" fill="#FFFFFF" />
+    <ellipse cx="93.5" cy="73" rx="13" ry="15" fill="#FFFFFF" />
+    <ellipse cx="66.5" cy="73.5" rx="6.5" ry="8.2" fill="#1C1A19" />
+    <ellipse cx="93.5" cy="73.5" rx="6.5" ry="8.2" fill="#1C1A19" />
+    <circle cx="63.8" cy="69.5" r="2.8" fill="#FFFFFF" />
+    <circle cx="90.8" cy="69.5" r="2.8" fill="#FFFFFF" />
+
+    <!-- Warm Cheerful Smile -->
+    <path
+      d="M69 95 Q80 105 91 95"
+      stroke="#2A1E1B"
+      stroke-width="4.5"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Crisp Subtle Frame Edge -->
+  <rect
+    x="1.5"
+    y="1.5"
+    width="157"
+    height="157"
+    rx="32.5"
+    stroke="#1C1C1C"
+    stroke-opacity="0.1"
+    stroke-width="3"
+  />
+</svg>

@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/**
+ * DeutschSchritt Editorial Minimalist Design System.
+ * Inspired by Babbel's editorial clarity + Duolingo's linear path + warm paper print craft:
+ *  - 60% Warm Paper Canvas (#F9F8F6)
+ *  - 30% Clean Surface (#FFFFFF) & Soft Linen (#F1EFEA)
+ *  - 10% Functional Accents: Charcoal Ink (#1C1C1C), Forest Sage (#2E6F52), Terracotta (#A85A32)
+ *  - Dual typography: Newsreader (Editorial Serif) + Inter (Clean Humanist Sans)
+ */
+:root {
+  --background: #f9f8f6;
+  --foreground: #1c1c1c;
+  --card: #ffffff;
+  --card-foreground: #1c1c1c;
+  --popover: #ffffff;
+  --popover-foreground: #1c1c1c;
+  --primary: #1c1c1c;
+  --primary-foreground: #f9f8f6;
+  --secondary: #f1efea;
+  --secondary-foreground: #1c1c1c;
+  --muted: #f1efea;
+  --muted-foreground: #6b6860;
+  --accent: #f1efea;
+  --accent-foreground: #1c1c1c;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --success: #2e6f52;
+  --success-foreground: #ffffff;
+  --warning: #a85a32;
+  --warning-foreground: #ffffff;
+  --border: rgba(28, 28, 28, 0.1);
+  --input: rgba(28, 28, 28, 0.18);
+  --ring: #1c1c1c;
+  --path-bed: #eae7e0;
+  --path-line: #c6c2b8;
+  --radius: 0.625rem;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #141413;
+  --foreground: #f4f3ef;
+  --card: #1c1b19;
+  --card-foreground: #f4f3ef;
+  --popover: #1c1b19;
+  --popover-foreground: #f4f3ef;
+  --primary: #f4f3ef;
+  --primary-foreground: #141413;
+  --secondary: #262522;
+  --secondary-foreground: #f4f3ef;
+  --muted: #262522;
+  --muted-foreground: #a3a098;
+  --accent: #262522;
+  --accent-foreground: #f4f3ef;
+  --destructive: #e05246;
+  --destructive-foreground: #ffffff;
+  --success: #3e8e68;
+  --success-foreground: #ffffff;
+  --warning: #d4895c;
+  --warning-foreground: #141413;
+  --border: rgba(244, 243, 239, 0.12);
+  --input: rgba(244, 243, 239, 0.2);
+  --ring: #f4f3ef;
+  --path-bed: #252420;
+  --path-line: #4a4842;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground text-[15px] leading-[1.65];
+    overscroll-behavior-y: none;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+/* Tactile yet refined stepping-stone elevation */
+.stone-active {
+  box-shadow: 0 4px 0 0 #000000, 0 10px 24px -6px rgba(28, 28, 28, 0.25);
+}
+.stone-active:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 #000000;
+}
+
+.stone-done {
+  box-shadow: 0 4px 0 0 #1f513b;
+}
+.stone-done:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 #1f513b;
+}
+
+.stone-upcoming {
+  box-shadow: 0 4px 0 0 #ddd9d0;
+}
+.dark .stone-active {
+  box-shadow: 0 4px 0 0 #b8b5ad, 0 10px 24px -6px rgba(0, 0, 0, 0.55);
+}
+.dark .stone-upcoming {
+  box-shadow: 0 4px 0 0 #090908;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
